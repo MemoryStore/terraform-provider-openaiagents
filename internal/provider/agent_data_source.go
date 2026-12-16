@@ -91,7 +91,11 @@ func (d *AgentDataSource) Read(ctx context.Context, req datasource.ReadRequest, 
 		resp.Diagnostics.AddError("Invalid tools from API", err.Error())
 		return
 	}
-	raw, err := json.Marshal(agent.Tools)
+	tools := agent.Tools
+	if tools == nil {
+		tools = []json.RawMessage{}
+	}
+	raw, err := json.Marshal(tools)
 	if err != nil {
 		resp.Diagnostics.AddError("Invalid tools from API", err.Error())
 		return
